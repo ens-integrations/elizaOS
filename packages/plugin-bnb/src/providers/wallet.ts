@@ -127,8 +127,13 @@ export class WalletProvider {
     }
 
     async resolveWeb3Name(name: string): Promise<string | null> {
-        const nameService = createWeb3Name();
-        return await nameService.getAddress(name);
+        const rpcUrl = "https://cloudflare-eth.com";
+        const nameService = createWeb3Name({ rpcUrl });
+        // Other TLDs are resolved on their own chain, so only .eth gets the mainnet RPC
+        return await nameService.getAddress(
+            name,
+            name.toLowerCase().endsWith(".eth") ? { rpcUrl } : {}
+        );
     }
 
     async checkERC20Allowance(

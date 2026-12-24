@@ -30,7 +30,7 @@ import {
 // Shared clients
 export const ethereumClient = createPublicClient({
 	chain: mainnet,
-	transport: http(),
+	transport: http("https://cloudflare-eth.com"),
 });
 
 export const abstractPublicClient = createPublicClient({

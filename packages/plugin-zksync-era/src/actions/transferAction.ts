@@ -31,7 +31,7 @@ import { useGetAccount, useGetWalletClient } from "../hooks";
 
 const ethereumClient = createPublicClient({
     chain: mainnet,
-    transport: http(),
+    transport: http("https://cloudflare-eth.com"),
 });
 
 const TransferActionSchema = z.object({
