@@ -31,7 +31,7 @@ import { ValidateContext } from "../utils";
 
 const ethereumClient = createPublicClient({
     chain: mainnet,
-    transport: http(),
+    transport: http("https://cloudflare-eth.com"),
 });
 
 const TransferSchema = z.object({

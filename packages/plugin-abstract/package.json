@@ -22,7 +22,7 @@
 		"@abstract-foundation/agw-client": "1.0.1",
 		"@elizaos/core": "workspace:*",
 		"tsup": "^8.3.5",
-		"viem": "2.22.2"
+		"viem": "2.35.0"
 	},
 	"scripts": {
 		"lint": "eslint --fix  --cache .",
